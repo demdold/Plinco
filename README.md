@@ -1,0 +1,51 @@
+<p align="center">
+  <img src="boringNotch/Assets.xcassets/AppIcon.appiconset/Plinco-256.png" alt="Icône de Plinco" width="160">
+</p>
+
+<h1 align="center">Plinco</h1>
+
+<p align="center">
+  Une Dynamic Island gratuite et open source pour l’encoche de ton Mac.
+</p>
+
+Plinco transforme l’encoche du MacBook en espace vivant : musique, calendrier, rappels, fichiers, batterie et indicateurs système y apparaissent sans ouvrir une nouvelle fenêtre.
+
+## Fonctions
+
+- Contrôles musicaux et visualiseur
+- Calendrier et rappels
+- Étagère de fichiers avec AirDrop
+- Remplacement des HUD de volume, luminosité et rétroéclairage
+- Indicateurs de batterie et de charge
+- Miroir caméra optionnel
+- Réglages de taille et de comportement de l’encoche
+- macOS 14 Sonoma ou plus, sur Mac Apple Silicon ou Intel
+
+## État du projet
+
+Plinco 1.0.0 est en préparation. Le premier fichier `Plinco.dmg` sera publié gratuitement avec le code source correspondant dès que la compilation macOS aura été testée.
+
+Sans notarisation Apple, macOS peut afficher un avertissement au premier lancement. Les instructions d’installation seront fournies avec la première version téléchargeable.
+
+## Compiler depuis les sources
+
+Prérequis pour développer :
+
+- macOS 15.6 ou plus
+- Xcode 26 ou plus
+
+Ouvre ensuite le projet Xcode. Le nom interne du projet reste temporairement `boringNotch.xcodeproj`, mais le produit compilé s’appelle `Plinco.app`.
+
+```bash
+open boringNotch.xcodeproj
+```
+
+Un workflow GitHub Actions manuel, **Build free macOS app**, compile aussi l’app en Release, crée `Plinco.dmg` et publie le DMG ainsi que son empreinte SHA-256 comme artefacts.
+
+## Origine et licence
+
+Plinco est un fork modifié de [Boring Notch](https://github.com/TheBoredTeam/boring.notch), récupéré au commit `b7611bb`. Les modifications propres à Plinco sont décrites dans [PLINCO_NOTICE.md](PLINCO_NOTICE.md).
+
+Plinco n’est affiliée ni à Boring Notch ni à Alcove.
+
+Le projet est distribué sous licence [GNU GPL v3.0](LICENSE). Les licences des composants tiers sont conservées dans [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
