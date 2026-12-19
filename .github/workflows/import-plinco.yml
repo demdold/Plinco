@@ -29,7 +29,7 @@ jobs:
           git clone https://github.com/TheBoredTeam/boring.notch.git /tmp/boring-notch
           git -C /tmp/boring-notch checkout b7611bb
           git -C /tmp/boring-notch apply "$GITHUB_WORKSPACE/plinco-rebrand.patch"
-          rsync -a --delete --exclude .git /tmp/boring-notch/ "$GITHUB_WORKSPACE/"
+          rsync -a --delete --exclude .git --exclude '.github/workflows/' /tmp/boring-notch/ "$GITHUB_WORKSPACE/"
 
       - name: Commit imported Plinco source
         shell: bash
