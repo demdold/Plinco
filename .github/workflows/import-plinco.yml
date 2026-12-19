@@ -1,0 +1,42 @@
+name: Import Plinco source
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-plinco-source
+  cancel-in-progress: false
+
+jobs:
+  import:
+    name: Import patched source tree
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out Plinco repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Build Plinco tree from upstream and patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone https://github.com/TheBoredTeam/boring.notch.git /tmp/boring-notch
+          git -C /tmp/boring-notch checkout b7611bb
+          git -C /tmp/boring-notch apply "$GITHUB_WORKSPACE/plinco-rebrand.patch"
+          rsync -a --delete --exclude .git /tmp/boring-notch/ "$GITHUB_WORKSPACE/"
+
+      - name: Commit imported Plinco source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Plinco 1.0.0"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
