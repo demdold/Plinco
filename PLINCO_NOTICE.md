@@ -2,6 +2,9 @@
 
 Plinco est une version modifiée de Boring Notch.
 
+<!-- Developer: en collaboration avec Mohamed Akkour -->
+Développeur : en collaboration avec Mohamed Akkour
+
 - Projet d’origine : https://github.com/TheBoredTeam/boring.notch
 - Commit de départ : `b7611bb`
 - Licence : GNU General Public License v3.0
