@@ -13,6 +13,8 @@ Plinco transforme l’encoche du MacBook en espace vivant : musique, calendrier,
 <!-- Développement en collaboration avec Mohamed Akkour -->
 Développement en collaboration avec Mohamed Akkour
 
+Pourquoi payer pour ton encoche ? Plinco est l’alternative gratuite et open source aux applications payantes qui transforment l’encoche du Mac en Dynamic Island : musique, calendrier, fichiers, batterie et indicateurs système, directement dans l’encoche, sans abonnement.
+
 ## Fonctions
 
 - Contrôles musicaux et visualiseur
