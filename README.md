@@ -10,8 +10,8 @@
 
 Plinco transforme l’encoche du MacBook en espace vivant : musique, calendrier, rappels, fichiers, batterie et indicateurs système y apparaissent sans ouvrir une nouvelle fenêtre.
 
-<!-- Developer: en collaboration avec Mohamed Akkour -->
-Développeur : en collaboration avec Mohamed Akkour
+<!-- Développement en collaboration avec Mohamed Akkour -->
+Développement en collaboration avec Mohamed Akkour
 
 ## Fonctions
 
