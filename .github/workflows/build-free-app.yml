@@ -65,6 +65,17 @@ jobs:
           set -euo pipefail
           APP_PATH="DerivedData/Build/Products/Release/$APP_NAME.app"
           test -d "$APP_PATH"
+          # Re-sign embedded code ad-hoc so every component shares the
+          # app's (empty) Team ID; prebuilt frameworks otherwise keep
+          # their original team and dyld refuses to load them.
+          for item in "$APP_PATH"/Contents/Frameworks/* \
+                      "$APP_PATH"/Contents/XPCServices/* \
+                      "$APP_PATH"/Contents/Helpers/*; do
+            if [ -e "$item" ]; then
+              codesign --force --deep --sign - "$item"
+            fi
+          done
+          codesign --force --sign - --preserve-metadata=entitlements "$APP_PATH"
           codesign --verify --deep --strict --verbose=2 "$APP_PATH"
           mkdir -p Release
           ditto "$APP_PATH" "Release/$APP_NAME.app"
