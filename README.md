@@ -28,9 +28,9 @@ Pourquoi payer pour ton encoche ? Plinco est l’alternative gratuite et open so
 
 ## État du projet
 
-Plinco 1.0.0 est en préparation. Le premier fichier `Plinco.dmg` sera publié gratuitement avec le code source correspondant dès que la compilation macOS aura été testée.
+Plinco 1.0.0 est disponible gratuitement : [télécharge Plinco.dmg](https://github.com/demdold/Plinco/releases/tag/v1.0.0), glisse Plinco dans Applications, puis passe le curseur sur l’encoche.
 
-Sans notarisation Apple, macOS peut afficher un avertissement au premier lancement. Les instructions d’installation seront fournies avec la première version téléchargeable.
+Sans notarisation Apple, macOS peut afficher un avertissement au premier lancement : va dans Réglages Système → Confidentialité et sécurité → Ouvrir quand même.
 
 ## Compiler depuis les sources
 
