@@ -284,7 +284,7 @@ struct ContentView: View {
                             .frame(width: 76, alignment: .trailing)
                         }
                         .frame(height: vm.effectiveClosedNotchHeight, alignment: .center)
-                      } else if coordinator.sneakPeek.show && Defaults[.inlineHUD] && (coordinator.sneakPeek.type != .music) && (coordinator.sneakPeek.type != .battery) && vm.notchState == .closed {
+                      } else if coordinator.sneakPeek.show && Defaults[.inlineHUD] && (coordinator.sneakPeek.type != .music) && (coordinator.sneakPeek.type != .battery) && (coordinator.sneakPeek.type != .notification) && vm.notchState == .closed {
                           InlineHUD(type: $coordinator.sneakPeek.type, value: $coordinator.sneakPeek.value, icon: $coordinator.sneakPeek.icon, hoverAnimation: $isHovering, gestureProgress: $gestureProgress)
                               .transition(.opacity)
                       } else if (!coordinator.expandingView.show || coordinator.expandingView.type == .music) && vm.notchState == .closed && (musicManager.isPlaying || !musicManager.isPlayerIdle) && coordinator.musicLiveActivityEnabled && !vm.hideOnClosed {
@@ -301,7 +301,7 @@ struct ContentView: View {
                        }
 
                       if coordinator.sneakPeek.show {
-                          if (coordinator.sneakPeek.type != .music) && (coordinator.sneakPeek.type != .battery) && !Defaults[.inlineHUD] && vm.notchState == .closed {
+                          if (coordinator.sneakPeek.type != .music) && (coordinator.sneakPeek.type != .battery) && (coordinator.sneakPeek.type != .notification) && !Defaults[.inlineHUD] && vm.notchState == .closed {
                               SystemEventIndicatorModifier(
                                   eventType: $coordinator.sneakPeek.type,
                                   value: $coordinator.sneakPeek.value,
@@ -320,6 +320,23 @@ struct ContentView: View {
                               .padding(.bottom, 10)
                               .padding(.leading, 4)
                               .padding(.trailing, 8)
+                          }
+                          else if coordinator.sneakPeek.type == .notification && vm.notchState == .closed {
+                              HStack(spacing: 8) {
+                                  Image(systemName: coordinator.sneakPeek.icon)
+                                      .foregroundStyle(.orange)
+                                  VStack(alignment: .leading, spacing: 0) {
+                                      Text(coordinator.sneakPeek.titre)
+                                          .font(.system(size: 12, weight: .semibold))
+                                          .lineLimit(1)
+                                      Text(coordinator.sneakPeek.sousTitre)
+                                          .font(.system(size: 10))
+                                          .foregroundStyle(.gray)
+                                          .lineLimit(1)
+                                  }
+                              }
+                              .padding(.horizontal, 12)
+                              .padding(.bottom, 10)
                           }
                           // Old sneak peek music
                           else if coordinator.sneakPeek.type == .music {

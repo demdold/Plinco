@@ -18,6 +18,7 @@ enum SneakContentType {
     case mic
     case battery
     case download
+    case notification
 }
 
 struct sneakPeek {
@@ -25,6 +26,8 @@ struct sneakPeek {
     var type: SneakContentType = .music
     var value: CGFloat = 0
     var icon: String = ""
+    var titre: String = ""
+    var sousTitre: String = ""
 }
 
 struct SharedSneakPeek: Codable {
@@ -210,7 +213,7 @@ class BoringViewCoordinator: ObservableObject {
         icon: String = ""
     ) {
         sneakPeekDuration = duration
-        if type != .music {
+        if type != .music && type != .notification {
             // close()
             if !Defaults[.hudReplacement] {
                 return
@@ -227,6 +230,19 @@ class BoringViewCoordinator: ObservableObject {
 
         if type == .mic {
             currentMicStatus = value == 1
+        }
+    }
+
+    func showNotification(titre: String, sousTitre: String, icone: String) {
+        sneakPeekDuration = 6
+        Task { @MainActor in
+            withAnimation(.smooth) {
+                self.sneakPeek.show = true
+                self.sneakPeek.type = .notification
+                self.sneakPeek.titre = titre
+                self.sneakPeek.sousTitre = sousTitre
+                self.sneakPeek.icon = icone
+            }
         }
     }
 
